@@ -282,6 +282,11 @@ _HOST_TO_CURATED = (
     ("googleapis.com", "google"),
     ("x.ai", "xai"),
     ("openrouter.ai", "openrouter"),
+    # Puter fronts many providers' models behind one OpenAI-compatible gateway,
+    # so (like openrouter) show every model rather than filtering to an
+    # OpenAI-only curated list that would hide its Claude/Gemini/etc. models.
+    # No _PROVIDER_CURATED["puter"] entry → _curate_models returns all as curated.
+    ("puter.com", "puter"),
     ("ollama.com", "ollama"),
 )
 
